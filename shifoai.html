@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8"><title>ShifoAI — shifokor uchun AI yordamchi</title>
+<meta name="claude:search" content="ShifoAI: xususiy klinikalar va shifokorlar uchun Telegram bot. Shifokor ovozli xabar yuboradi, AI PDF tibbiy xulosa tayyorlaydi, bemorga dori eslatmalari va qayta ko‘rik so‘rovi yuboradi. Landing sahifa, interaktiv demo, tejam kalkulyatori va bemorlar uchun shifokorlar telefonlari, tez yordam raqamlari, yaqin kasalxonalar xaritasi.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="ShifoAI: shifokor ovozli xabar yuboradi, AI PDF xulosa tayyorlaydi, bemorga Telegram orqali dori eslatmalari yuboriladi. Xususiy klinikalar uchun.">
+<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#0d9488">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f4faf9;--cd:#fff;--tx:#14262b;--mu:#5d7479;--ac:#0d9488;--ac2:#0f766e;--bd:#d8e8e6;--wa:#e7f6f3;--bt:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1a1c;--cd:#142427;--tx:#e6f2f1;--mu:#93aeb1;--ac:#2dd4bf;--ac2:#5eead4;--bd:#23393c;--wa:#183033;--bt:#06201d}}
+:root[data-theme=dark]{--bg:#0d1a1c;--cd:#142427;--tx:#e6f2f1;--mu:#93aeb1;--ac:#2dd4bf;--ac2:#5eead4;--bd:#23393c;--wa:#183033;--bt:#06201d}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.w{max-width:980px;margin:0 auto;padding:0 16px}section{padding:36px 0}
+h1{font-size:clamp(28px,6vw,46px);line-height:1.15;margin:0 0 12px}h2{font-size:clamp(22px,4vw,30px);margin:0 0 6px}h3{margin:0 0 4px;font-size:16px}
+.mu{color:var(--mu)}.lg{font-size:18px}.ac{color:var(--ac)}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0;font-weight:700;font-size:20px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:20}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.btn{display:inline-block;background:var(--ac);color:var(--bt);border:0;border-radius:12px;padding:12px 20px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.btn:disabled{opacity:.6;cursor:wait}
+:focus-visible{outline:3px solid var(--ac2);outline-offset:2px}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+.btn.o{background:none;color:var(--ac);border:1.5px solid var(--ac)}
+.g{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.cd{background:var(--cd);border:1px solid var(--bd);border-radius:16px;padding:16px}
+.n{font-size:30px;font-weight:800;color:var(--ac)}
+.hero{padding:30px 0 10px}
+.demo{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));align-items:start}
+textarea{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:12px;padding:12px;font:inherit;resize:vertical}
+.mic{display:flex;align-items:center;gap:10px;margin:10px 0}.mic i{width:42px;height:42px;border-radius:50%;background:var(--ac);display:grid;place-items:center;font-style:normal;font-size:20px}
+.step{padding:6px 0;color:var(--mu);font-size:14px}.step.d{color:var(--ac);font-weight:600}
+.pdf{background:#fff;color:#1a1a1a;border-radius:10px;padding:16px;font-size:13px;border:1px solid #ddd;line-height:1.5}
+.pdf h4{margin:0;color:#0f766e;font-size:15px}.pdf hr{border:0;border-top:1px solid #ddd;margin:8px 0}.pdf small{color:#777}
+.ph{background:var(--wa);border:1px solid var(--bd);border-radius:22px;padding:12px;min-height:260px}
+.msg{background:var(--cd);border-radius:12px;padding:8px 11px;margin:8px 0;font-size:14px;max-width:92%;animation:in .4s}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.hid{display:none}
+input[type=range]{width:100%;accent-color:var(--ac)}
+.row{display:flex;justify-content:space-between;gap:8px}
+.pr{position:relative;cursor:pointer}.pr.sel{outline:3px solid var(--ac);outline-offset:2px}.pr.hot{border:2px solid var(--ac)}.price{font-size:26px;font-weight:800}
+ul{padding-left:18px;margin:8px 0}li{margin:4px 0}
+details{background:var(--cd);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;margin:8px 0}summary{cursor:pointer;font-weight:600}details p{margin:8px 0 0}
+.badge{position:absolute;top:-11px;right:14px;background:var(--ac);color:var(--bt);font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px}
+.nav .btn{padding:8px 12px;font-size:14px}.nav .l{display:flex;gap:6px}
+input[type=search],select{background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;font:inherit}input[type=search]{flex:1;min-width:150px}
+footer{padding:24px 0 30px;text-align:center;font-size:13px}
+</style></head><body><div class="w">
+<div class="nav"><span>🩺 Shifo<span class="ac">AI</span></span><span class="l"><a class="btn o" href="#patient">Bemor uchun</a><a class="btn o" href="#narx">Narxlar</a></span></div>
+<div class="hero"><h1>Shifokor yozuv-chizuvdan <span class="ac">qutuladi</span>, bemor esa davolanishni unutmaydi</h1>
+<p class="lg mu">20 soniyalik ovozli xabar yuboring. ShifoAI tibbiy xulosa va retseptni PDF qilib beradi, bemorga dori eslatmalari va qayta ko‘rik so‘rovini Telegram orqali o‘zi yuboradi.</p>
+<a class="btn cta" href="#demo">3 marta bepul boshlash</a> <a class="btn o" href="#demo">Demoni ko‘rish</a><p style="margin:14px 0 0"><b class="ac">🎁 Premium: 3 marta bepul foydalaning</b></p><p class="mu" style="font-size:14px;margin:6px 0 0">O‘zbek tilida · Telegram: <a class="ac" href="https://t.me/NextgenShifoAiBot" target="_blank" rel="noopener">@NextgenShifoAiBot</a> · dastur o‘rnatish shart emas</p></div>
+
+<section><div class="g">
+<div class="cd"><div class="n">5–10 daq</div><h3>Har bir bemor uchun</h3><div class="mu">Hozir yozuv-chizuvga shuncha vaqt ketadi</div></div>
+<div class="cd"><div class="n">10 soniya</div><h3>ShifoAI bilan</h3><div class="mu">Ovozdan tayyor PDF xulosagacha</div></div>
+<div class="cd"><div class="n">1–1.5 soat</div><h3>Kuniga tejaladi</h3><div class="mu">20–30 bemor ko‘radigan shifokor uchun</div></div></div></section>
+
+<section><h2>Qanday ishlaydi</h2><div class="g" style="margin-top:12px">
+<div class="cd"><h3>👨‍⚕️ Shifokor uchun</h3><ul><li>Botga ovozli xabar yuboradi</li><li>Rasmiy PDF xulosa va retsept, klinika logotipi bilan</li><li>Ma’lumotlar bazaga (Google Sheets / CRM) saqlanadi</li></ul></div>
+<div class="cd"><h3>🧑 Bemor uchun</h3><ul><li>QR-kod orqali botga ulanadi</li><li>Tushunarli retseptni oladi</li><li>Dori vaqtida eslatma, 3–5 kundan keyin ahvol so‘raladi</li></ul></div></div></section>
+
+<section><h2>Nega ShifoAI</h2><div class="g" style="margin-top:12px">
+<div class="cd"><h3>🇺🇿 O‘zbek tilida</h3><div class="mu">O‘zbekcha va ruscha aralash gapirsangiz ham, tibbiy atamalar to‘g‘ri tushuniladi</div></div>
+<div class="cd"><h3>🛡 Nazorat shifokorda</h3><div class="mu">AI faqat qoralama tayyorlaydi. Shifokor tasdiqlamaguncha bemorga hech narsa yuborilmaydi</div></div>
+<div class="cd"><h3>📱 O‘rnatish shart emas</h3><div class="mu">Hammasi Telegramda: shifokor ham, bemor ham yangi dastur o‘rganmaydi</div></div>
+<div class="cd"><h3>🏥 Klinika brendi</h3><div class="mu">Xulosa klinikangiz logotipi va nomi bilan chiqadi</div></div></div></section>
+
+<section id="demo"><h2>Jonli demo</h2><p class="mu">Quyidagi matn shifokorning ovozli xabari o‘rnida. Tugmani bosing.</p>
+<div class="demo"><div class="cd"><h3>1. Shifokor ovozli xabari</h3>
+<div class="mic"><i aria-hidden="true">🎙</i><span class="mu">0:20 · ovozli xabar</span></div>
+<textarea id="dict" rows="5" aria-label="Shifokor ovozli xabarining matni">Bemor Alisher, 35 yosh, shikoyati bosh og‘rig‘i, qon bosimi 140/90. Tashxis: arterial gipertenziya. Lizinopril 10 mg kuniga 1 marta, 7 kun. Tuzni kamaytiring. 5 kundan keyin qayta ko‘rik.</textarea>
+<p style="margin:10px 0"><button class="btn" id="go" onclick="run()">Xulosa tayyorlash</button> <span class="mu" id="left" style="font-size:13px"></span></p>
+<div id="steps" aria-live="polite"></div>
+<div class="mu" style="font-size:12px">Bu demo: matn tayyor namuna asosida ko‘rsatiladi. Haqiqiy bot ovozni AI orqali tahlil qiladi.</div></div>
+<div id="out" class="hid"><div class="cd"><h3>2. PDF xulosa</h3><div class="pdf"><h4>🩺 Shifo Klinikasi</h4><small>Shifokor xulosasi · namuna</small><hr>
+<b>Bemor:</b> Alisher, 35 yosh<br><b>Shikoyat:</b> bosh og‘rig‘i<br><b>Qon bosimi:</b> 140/90<br><b>Tashxis:</b> arterial gipertenziya<hr>
+<b>Dori:</b> Lizinopril 10 mg, kuniga 1 marta, 7 kun<br><b>Tavsiya:</b> tuzni kamaytiring<br><b>Qayta ko‘rik:</b> 5 kundan keyin<hr><small>Shifokor tasdiqlagan taqdirdagina haqiqiy hisoblanadi.</small></div></div>
+<div class="cd" style="margin-top:12px"><h3>3. Bemor Telegramida</h3><div class="ph" id="ph" aria-live="polite"></div></div></div></div></section>
+
+<section><h2>Tejamni hisoblang</h2><div class="cd">
+<div class="row"><span>Shifokorlar soni</span><b id="v1">3</b></div><input type="range" id="r1" aria-label="Shifokorlar soni" min="1" max="20" value="3" oninput="calc()">
+<div class="row"><span>Kuniga bemor (bitta shifokor)</span><b id="v2">25</b></div><input type="range" id="r2" aria-label="Kuniga bemorlar soni" min="10" max="40" value="25" oninput="calc()">
+<div class="row"><span>Yozuvga ketadigan vaqt (daqiqa)</span><b id="v3">6</b></div><input type="range" id="r3" aria-label="Yozuvga ketadigan vaqt, daqiqa" min="3" max="10" value="6" oninput="calc()">
+<p class="lg" style="margin:14px 0 0">Oyiga taxminan <b class="ac" id="res"></b> soat vaqt tejaladi.</p>
+<div class="mu" style="font-size:13px">Hisob: ShifoAI yozuv vaqtining ~90% ini qisqartiradi deb faraz qilingan, oyiga 22 ish kuni.</div></div></section>
+
+<section id="patient"><h2>🧑 Bemor uchun</h2><p class="mu">Shoshilinch raqamlar, shifokorlar telefonlari va yaqin atrofdagi kasalxonalar.</p>
+<div class="g" style="margin:12px 0">
+<a class="cd" href="tel:103" style="text-decoration:none;color:inherit"><div class="n">103</div><h3>Tez yordam</h3><div class="mu">Hayotga xavf bo‘lsa darhol qo‘ng‘iroq qiling</div></a>
+<a class="cd" href="tel:102" style="text-decoration:none;color:inherit"><div class="n">102</div><h3>Politsiya</h3><div class="mu">Xavfsizlik bilan bog‘liq holatlar</div></a>
+<a class="cd" href="tel:101" style="text-decoration:none;color:inherit"><div class="n">101</div><h3>Yong‘in xizmati</h3><div class="mu">Yong‘in va qutqaruv</div></a></div>
+<div class="cd"><h3>🏥 Yaqin atrofdagi kasalxonalar</h3><p class="mu" style="margin:4px 0 10px">Joylashuvingizni aniqlang yoki xaritada to‘g‘ridan-to‘g‘ri oching.</p>
+<button class="btn" id="near" type="button">📍 Joylashuvimni aniqlash</button> <a class="btn o" id="gm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/kasalxona+yaqinimda">Google Xarita</a> <a class="btn o" id="ym" target="_blank" rel="noopener" href="https://yandex.uz/maps/?text=kasalxona">Yandex Xarita</a>
+<p class="mu" id="nearmsg" style="font-size:13px;margin:8px 0 0" aria-live="polite"></p></div>
+<div class="cd" style="margin-top:12px"><h3>👨‍⚕️ Shifokorlar va telefon raqamlari</h3>
+<div class="row" style="flex-wrap:wrap;margin:8px 0"><input id="dq" type="search" placeholder="Ism yoki mutaxassislik" aria-label="Shifokorni qidirish"><select id="ds" aria-label="Mutaxassislik"></select></div>
+<div id="dl"></div><div class="mu" style="font-size:12px;margin-top:8px">Ro‘yxat namuna. Klinika o‘z shifokorlari va haqiqiy raqamlarini kiritadi.</div></div></section>
+
+<section id="narx"><h2>Narxlar</h2><div class="g" style="margin-top:12px">
+<div class="cd pr"><h3>Shifokor</h3><div class="price">199 000 <small class="mu">so‘m/oy</small></div><ul><li>1 ta shifokor</li><li>PDF xulosa va retsept</li><li>Bemor eslatmalari</li></ul></div>
+<div class="cd pr hot"><span class="badge">Mashhur</span><h3>Kichik klinika</h3><div class="price">490 000 <small class="mu">so‘m/oy</small></div><ul><li>Bir nechta shifokor</li><li>Klinika logotipi</li><li>Qayta ko‘rik so‘rovlari va CRM</li></ul></div>
+<div class="cd pr"><h3>Katta klinika</h3><div class="price">Kelishuv asosida</div><ul><li>Bir nechta filial</li><li>Individual integratsiya</li><li>Xodimlarni o‘qitish</li></ul></div></div>
+<p><a class="btn cta" id="pcta" href="#demo">3 marta bepul Premium</a> <a class="btn o" id="pay" href="https://click.uz" role="button">Click orqali to‘lash</a></p><p class="mu" id="paynote" style="font-size:13px;margin:6px 0 0">Premium 3 marta bepul. Keyin obuna Click orqali to‘lanadi.</p><p class="mu">Atigi 2–3 ta qayta kelgan bemor klinika uchun obuna narxini qoplaydi. Premium 3 marta bepul foydalanish mumkin, keyin to‘lov Click orqali.</p></section>
+<section id="faq"><h2>Ko‘p so‘raladigan savollar</h2><div style="margin-top:12px">
+<details><summary>Ovoz qaysi tilda bo‘lishi mumkin?</summary><p class="mu">O‘zbek va rus tilida, aralash gapirsangiz ham bo‘ladi.</p></details>
+<details><summary>Bemor ma’lumotlari qayerda saqlanadi?</summary><p class="mu">Klinikaning o‘z bazasida (Google Sheets yoki CRM) va faqat klinika xodimlariga ko‘rinadi.</p></details>
+<details><summary>AI xato qilsa-chi?</summary><p class="mu">Har bir xulosa shifokor tasdig‘idan o‘tadi. Tasdiqlanmagan xulosa bemorga yuborilmaydi.</p></details>
+<details><summary>Qanday to‘lanadi?</summary><p class="mu">3 marta bepul, keyin obuna Click orqali to‘lanadi.</p></details>
+<details><summary>Sinab ko‘rish mumkinmi?</summary><p class="mu">Ha, Premium 3 marta bepul foydalanish mumkin.</p></details></div></section>
+<footer class="mu">© ShifoAI · AI qoralama tayyorlaydi, yakuniy qaror va tasdiq doim shifokorda.</footer></div>
+<script>
+const $=s=>document.querySelector(s);
+const S=['Ovoz matnga o‘girilmoqda…','Tashxis va dorilar ajratilmoqda…','PDF tayyorlanmoqda…','Bazaga saqlanmoqda…'];
+let T=[];const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function run(){if(U>=3){lim();return}T.forEach(clearTimeout);T=[];use();const b=$('#go'),st=$('#steps');b.disabled=true;$('#out').classList.add('hid');$('#ph').replaceChildren();st.replaceChildren();
+S.forEach((t,i)=>T.push(setTimeout(()=>{const d=document.createElement('div');d.className='step d';d.textContent='✓ '+t;st.append(d);if(i==S.length-1){$('#out').classList.remove('hid');b.disabled=false;chat();$('#out').scrollIntoView({behavior:RM?'auto':'smooth'})}},500*(i+1))))}
+function chat(){const M=['📄 Assalomu alaykum, Alisher! Shifokor xulosangiz va retseptingiz tayyor.','💊 Bugun 09:00: Lizinopril 10 mg ichish vaqti.','⏰ 5 kundan keyin: Ahvolingiz yaxshilanmoqdami? Shifokor aytgan qayta ko‘rikka ertaga yozib qo‘yaylikmi?<br><br><b>[Ha, yozing]</b> &nbsp; <b>[Yaxshiman]</b>'];
+M.forEach((m,i)=>T.push(setTimeout(()=>{const d=document.createElement('div');d.className='msg';d.innerHTML=m;$('#ph').append(d)},700*i)))}
+function calc(){const a=+$('#r1').value,b=+$('#r2').value,c=+$('#r3').value;$('#v1').textContent=a;$('#v2').textContent=b;$('#v3').textContent=c;$('#res').textContent=Math.round(a*b*c*0.9*22/60).toLocaleString('ru-RU').replace(/\u00a0/g,' ')}
+calc();const BOT='https://t.me/NextgenShifoAiBot';document.querySelectorAll('.cta').forEach(a=>{if(BOT){a.href=BOT;a.target='_blank';a.rel='noopener'}});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;e.preventDefault();t.scrollIntoView({behavior:RM?'auto':'smooth'})});
+let SEL='';const PR=document.querySelectorAll('.pr');
+function pick(c){PR.forEach(x=>{const on=x===c;x.classList.toggle('sel',on);x.querySelector('.pick').textContent=on?'✓ Tanlandi':'Tanlash'});$('#pcta').textContent='«'+c.dataset.n+'» uchun 3 marta bepul Premium';SEL=c.dataset.n;setPay();note(PRICE[SEL]?'Premium 3 marta bepul. Keyin '+PRICE[SEL].toLocaleString('ru-RU').replace(/\u00a0/g,' ')+' so‘m/oy Click orqali to‘lanadi.':'Katta klinika: Premium shartlari kelishuv asosida.',1)}
+PR.forEach(c=>{c.dataset.n=c.querySelector('h3').textContent;const b=document.createElement('button');b.className='btn o pick';b.style.cssText='width:100%;margin-top:8px';b.textContent='Tanlash';c.append(b);c.addEventListener('click',()=>pick(c))});
+const CLICK={service_id:'',merchant_id:''},PRICE={'Shifokor':199000,'Kichik klinika':490000};
+function note(t,ok){const n=$('#paynote');n.textContent=t;n.style.color=ok?'var(--ac)':'';n.style.fontWeight=ok?'600':''}
+function setPay(){const a=$('#pay');if(PRICE[SEL]&&CLICK.service_id&&CLICK.merchant_id){a.href='https://my.click.uz/services/pay?service_id='+CLICK.service_id+'&merchant_id='+CLICK.merchant_id+'&amount='+PRICE[SEL]+'&transaction_param='+encodeURIComponent(SEL);a.target='_blank';a.rel='noopener'}else a.removeAttribute('target')}
+$('#pay').addEventListener('click',e=>{if(!PRICE[SEL]){e.preventDefault();note(SEL?'Katta klinika uchun narx kelishuv asosida.':'Avval tarifni tanlang.',1);return}if(!CLICK.service_id||!CLICK.merchant_id){e.preventDefault();note('Click to‘lovi tez orada ulanadi. Premium 3 marta bepul.',1)}});
+pick(document.querySelector('.pr.hot'));
+let U=0;try{U=+localStorage.getItem('shifo_used')||0}catch(e){}
+function use(){U++;try{localStorage.setItem('shifo_used',U)}catch(e){}left()}
+function left(){const r=Math.max(0,3-U);$('#left').textContent=r?'Bepul: '+r+' marta qoldi':'Bepul 3 marta tugadi';if(!r)$('#go').textContent='Davom etish uchun to‘lov'}
+function lim(){note('Bepul 3 marta tugadi. Davom etish uchun tarifni tanlab, Click orqali to‘lang.',1);$('#narx').scrollIntoView({behavior:RM?'auto':'smooth'})}
+left();
+const DOCS=[{n:'Namuna shifokor 1',s:'Terapevt',c:'Namuna klinika',p:'+998 90 000 00 01'},{n:'Namuna shifokor 2',s:'Kardiolog',c:'Namuna klinika',p:'+998 90 000 00 02'},{n:'Namuna shifokor 3',s:'Pediatr',c:'Namuna klinika',p:'+998 90 000 00 03'},{n:'Namuna shifokor 4',s:'Nevrolog',c:'Namuna klinika',p:'+998 90 000 00 04'}];
+const dl=$('#dl'),ds=$('#ds');ds.add(new Option('Barcha mutaxassisliklar',''));[...new Set(DOCS.map(d=>d.s))].forEach(s=>ds.add(new Option(s,s)));
+function drawD(){const q=$('#dq').value.trim().toLowerCase(),f=ds.value;dl.replaceChildren();const r=DOCS.filter(d=>(!f||d.s==f)&&(!q||(d.n+' '+d.s+' '+d.c).toLowerCase().includes(q)));if(!r.length){dl.textContent='Hech narsa topilmadi.';return}r.forEach(d=>{const a=document.createElement('div');a.className='row';a.style.cssText='align-items:center;flex-wrap:wrap;padding:8px 0;border-top:1px solid var(--bd)';const l=document.createElement('div'),b=document.createElement('b'),m=document.createElement('div');b.textContent=d.n;m.className='mu';m.style.fontSize='13px';m.textContent=d.s+' · '+d.c;l.append(b,m);const c=document.createElement('a');c.className='btn o';c.style.padding='8px 12px';c.href='tel:'+d.p.replace(/\s/g,'');c.textContent='📞 '+d.p;a.append(l,c);dl.append(a)})}
+$('#dq').oninput=drawD;ds.onchange=drawD;drawD();
+$('#near').onclick=()=>{const m=$('#nearmsg');if(!navigator.geolocation){m.textContent='Joylashuv aniqlanmadi. Xaritani tugmalar orqali oching.';return}m.textContent='Joylashuv aniqlanmoqda…';navigator.geolocation.getCurrentPosition(p=>{const la=p.coords.latitude,lo=p.coords.longitude;$('#gm').href='https://www.google.com/maps/search/kasalxona/@'+la+','+lo+',14z';$('#ym').href='https://yandex.uz/maps/?ll='+lo+'%2C'+la+'&z=14&text=kasalxona';m.textContent='Joylashuv topildi. Xaritani oching.'},()=>{m.textContent='Joylashuvga ruxsat berilmadi. Xaritani tugmalar orqali oching.'},{timeout:8000})};
+</script></body></html>
